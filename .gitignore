@@ -8,4 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
-screenshots
+
+# Generated screenshots (produced fresh each run)
+screenshots/
+
+# Secrets — NEVER commit
+.env

@@ -1,0 +1,8 @@
+# Daily Market Briefing — Dependencies
+
+jugaad-data>=0.28
+pandas>=2.0
+plotly>=5.18
+kaleido>=0.2          # Plotly static image export
+playwright>=1.40
+google-generativeai>=0.5

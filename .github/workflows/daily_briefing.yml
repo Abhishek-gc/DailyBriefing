@@ -1,0 +1,45 @@
+name: Daily Market Briefing
+
+on:
+  # Trigger at 4:05 PM IST = 10:35 UTC (markets close at 3:30 PM IST, data settles ~4 PM)
+  schedule:
+    - cron: "35 10 * * 1-5"   # Mon–Fri only
+
+  # Allow manual trigger from GitHub Actions UI
+  workflow_dispatch:
+
+jobs:
+  send-briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Python ────────────────────────────────────────────────────────────
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # ── 3. Install deps ──────────────────────────────────────────────────────
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # ── 4. Playwright browsers ───────────────────────────────────────────────
+      - name: Install Playwright Chromium
+        run: playwright install chromium --with-deps
+
+      # ── 5. Run pipeline ──────────────────────────────────────────────────────
+      - name: Run Daily Briefing
+        env:
+          GMAIL_USER:       ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASS:   ${{ secrets.GMAIL_APP_PASS }}
+          RECIPIENT_EMAIL:  ${{ secrets.RECIPIENT_EMAIL }}
+          GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
+        run: python main.py
