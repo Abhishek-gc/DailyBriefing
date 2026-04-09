@@ -5,5 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    
+    "pandas>=2.0.0",
+    "plotly>=5.14.0",
+    "jugaad-data>=0.24.0",
 ]
