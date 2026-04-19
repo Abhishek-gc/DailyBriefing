@@ -1,11 +1,14 @@
 [project]
 name = "dailybriefing"
 version = "0.1.0"
-description = "Add your description here"
+description = "Automated daily Indian market briefing email generator"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "pandas>=2.0.0",
-    "plotly>=5.14.0",
-    "jugaad-data>=0.24.0",
+    "google-generativeai>=0.5",
+    "jugaad-data>=0.28",
+    "kaleido>=0.2",
+    "pandas>=2.0",
+    "playwright>=1.40",
+    "plotly>=5.18",
 ]
